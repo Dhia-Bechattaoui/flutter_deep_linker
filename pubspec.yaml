@@ -1,0 +1,41 @@
+name: flutter_deep_linker
+description: Advanced deep linking with custom schemes and universal links for Flutter. Supports iOS, Android, Web, Windows, macOS, and Linux with WASM compatibility.
+version: 0.0.2
+homepage: https://github.com/Dhia-Bechattaoui/flutter_deep_linker
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  url_launcher: ^6.3.2
+  app_links: ^6.4.1
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  test: ^1.24.0
+  mockito: ^5.4.4
+  build_runner: ^2.4.8
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.example.flutter_deep_linker
+        pluginClass: FlutterDeepLinkerPlugin
+      ios:
+        pluginClass: FlutterDeepLinkerPlugin
+      web:
+        pluginClass: FlutterDeepLinkerWeb
+        fileName: flutter_deep_linker_web.dart
+      windows:
+        pluginClass: FlutterDeepLinkerWindowsPlugin
+      macos:
+        pluginClass: FlutterDeepLinkerMacosPlugin
+      linux:
+        pluginClass: FlutterDeepLinkerLinuxPlugin
